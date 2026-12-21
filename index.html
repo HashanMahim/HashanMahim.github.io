@@ -124,6 +124,20 @@ dl div:nth-child(1){--c:#ff5a4e}dl div:nth-child(2){--c:#1f3fd6}dl div:nth-child
 .about img:hover{transform:none}
 .about ul{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
 @media(max-width:760px){.about>div{grid-template-columns:minmax(0,1fr)}.about img{max-width:280px}.about ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* SoireeOS internals */
+.how{margin-top:64px}.how>p{margin-top:10px;max-width:62ch}
+figure{margin:0}figcaption{margin-top:10px;font-size:15px;color:var(--soft)}figcaption b{display:block;font-size:17px;color:var(--ink)}
+.map{margin-top:24px;background:var(--bg);padding:clamp(16px,3vw,36px)}
+.map svg{display:block;width:100%;height:auto}.map .tall{display:none}
+.map path{fill:none;stroke-width:14;stroke-linejoin:round}
+.map .b{stroke:light-dark(#1f3fd6,#7f95ff)}.map .r{stroke:#ff5a4e}.map .k{stroke:#ffc629;stroke-dasharray:20 11}
+.map .s *{fill:var(--bg);stroke:var(--ink);stroke-width:6}
+.map .n{font-weight:800;font-size:26px;fill:var(--ink)}.map .t{font-size:20px;fill:var(--soft)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(20px,3vw,40px);margin-top:36px;align-items:start}
+.shots a{display:block}.shots img{display:block;width:100%;height:auto;border:6px solid #4a1029;background:#0b090d}
+.shots ul{list-style:none;padding:0}.shots li{padding:14px 0;border-top:3px solid var(--ink)}.shots li b{display:block;font-size:19px}
+@media(max-width:760px){.shots{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.map .wide{display:none}.map .tall{display:block}.map path{stroke-width:10}.map .s *{stroke-width:5}.map .n{font-size:18px}.map .t{font-size:14.5px}.map .k{stroke-dasharray:12 7}}
 </style>
 </head>
 <body>
@@ -230,6 +244,30 @@ dl div:nth-child(1){--c:#ff5a4e}dl div:nth-child(2){--c:#1f3fd6}dl div:nth-child
 <li><b>Proposal</b>Line items, tax and deposit</li>
 <li><b>Signed</b>E-signature marks the lead won</li>
 </ol>
+</div>
+<div class="how">
+<h3>How it’s built</h3>
+<p>The app reads plain data straight from the database. Anything that needs a secret key goes through the server instead, so keys never reach the browser.</p>
+<figure class="map"><svg class="wide" viewBox="0 0 1200 385" role="img" aria-labelledby="mapcap">
+<path class="b" d="M60 180V290l40 40H800"/><path class="r" d="M60 180V110l40-40H800M430 70V250l40 40H800"/><path class="k" d="M430 70l100 100H800"/>
+<g class="s"><circle cx="60" cy="180" r="17"/><circle cx="430" cy="70" r="17"/><circle cx="800" cy="70" r="17"/><circle cx="800" cy="170" r="17"/><rect x="783" y="273" width="34" height="74" rx="17"/></g>
+<g class="n"><text x="92" y="180">React app</text><text x="430" y="34" text-anchor="middle">API on Vercel</text><text x="836" y="68">Claude API</text><text x="836" y="168">Twilio, Stripe and more</text><text x="836" y="308">Supabase</text></g>
+<g class="t"><text x="92" y="206">in the browser</text><text x="836" y="94">drafts replies and follow-ups</text><text x="836" y="194">built, waiting on keys</text><text x="836" y="334">Postgres, login and storage</text><text x="112" y="48">needs a secret key</text><text x="488" y="274">acts as the signed-in user</text><text x="112" y="366">plain data goes straight to the database</text></g></svg><svg class="tall" viewBox="0 0 340 520" aria-hidden="true">
+<path class="b" d="M30 34V450"/><path class="r" d="M30 34V80l50 50V450M80 170l50 50V250"/><path class="k" d="M80 290l50 50V356"/>
+<g class="s"><circle cx="30" cy="34" r="13"/><circle cx="80" cy="162" r="13"/><circle cx="130" cy="256" r="13"/><circle cx="130" cy="362" r="13"/><rect x="17" y="439" width="76" height="26" rx="13"/></g>
+<g class="n"><text x="56" y="34">React app</text><text x="104" y="158">API on Vercel</text><text x="154" y="254">Claude API</text><text x="154" y="360">Twilio, Stripe, more</text><text x="106" y="450">Supabase</text></g>
+<g class="t"><text x="56" y="54">in the browser</text><text x="104" y="178">keeps secret keys safe</text><text x="154" y="274">drafts the replies</text><text x="154" y="380">built, waiting on keys</text><text x="106" y="470">Postgres, login, storage</text><text x="17" y="502">Blue: plain data. Red: needs a key.</text></g></svg><figcaption id="mapcap">How SoireeOS fits together. Dashed line: email, texts, payments and calendar are coded and waiting on account keys.</figcaption></figure>
+<div class="shots">
+<figure><a href="soiree-dashboard.webp"><img src="soiree-dashboard.webp" width="1600" height="1106" loading="lazy" alt="SoireeOS dashboard with lead totals, conversion rate, response time, revenue and charts of leads by stage, source and week"></a><figcaption><b>Analytics</b>Conversion, response time and revenue, worked out from the leads</figcaption></figure>
+<figure><a href="soiree-pipeline.webp"><img src="soiree-pipeline.webp" width="1600" height="1106" loading="lazy" alt="SoireeOS pipeline board with leads in columns from New to Won"></a><figcaption><b>Pipeline</b>Drag a lead to a new stage and the database logs the change</figcaption></figure>
+<figure><a href="soiree-lead.webp"><img src="soiree-lead.webp" width="1600" height="1081" loading="lazy" alt="A SoireeOS lead with its email conversation beside a timestamped activity log"></a><figcaption><b>Lead history</b>Messages on the left, and a log written by database triggers on the right</figcaption></figure>
+<ul>
+<li><b>Each venue sees only its own data</b>Postgres row-level security enforces it on every business table.</li>
+<li><b>Triggers keep the records</b>They log activity, schedule follow-ups for days 1, 3 and 7, and cancel them once a tour is booked.</li>
+<li><b>The database does the math</b>Proposal totals, tax and deposits are calculated in the database.</li>
+</ul>
+</div>
+<p class="soft">Screenshots show the real app with made-up sample leads.</p>
 </div>
 <div class="more">
 <div><svg viewBox="0 0 240 150" aria-hidden="true"><rect x="10" y="38" width="130" height="78" rx="8" fill="#4a1029"/><path d="M62 60l34 17-34 17z" fill="#ffc629"/><path d="M146 77h22m-9-9l10 9-10 9" fill="none" stroke="#4a1029" stroke-width="6"/><rect x="178" y="14" width="54" height="122" rx="9" fill="#1f3fd6"/><circle cx="205" cy="60" r="15" fill="#ffe2a6"/><path d="M184 104q0-24 21-24t21 24z" fill="#ff5a4e"/><path d="M186 114h38M193 124h24" stroke="#fff" stroke-width="6"/></svg><h3>Auto Stream Clipper</h3><p>Finds the best moments in a long stream and cuts them into vertical clips with animated captions. It looks for chat spikes, loud reactions and replays, and has its own editing studio in the browser.</p><p class="soft">Python, Whisper, ffmpeg, Claude API</p></div>
